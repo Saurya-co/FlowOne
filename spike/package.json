@@ -1,0 +1,9 @@
+{
+  "name": "pw-focus-spike",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Electron runtime used by the FlowOne build",
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}
