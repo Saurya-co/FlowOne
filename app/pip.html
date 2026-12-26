@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self';" />
+<title>Calculator</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+  /* The whole icon is the handle: drag it anywhere, a still click opens the calculator. */
+  .icon {
+    position: absolute; inset: 6px; border-radius: 50%; cursor: grab;
+    display: grid; place-items: center;
+    background: rgba(18, 18, 22, 0.92);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 14px 34px -14px rgba(0, 0, 0, 0.9);
+    transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .icon:hover { transform: scale(1.04); }
+  .icon:active { cursor: grabbing; transform: scale(0.96); }
+  svg { width: 24px; height: 24px; fill: none; stroke: #f2f2ef; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <div class="icon" role="button" tabindex="0" aria-label="Calculator" title="Drag to move, click to open">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
+      <path d="M8 7.5h8M8 12h2M14 12h2M8 16h2M14 16h2" />
+    </svg>
+  </div>
+  <script src="pip.js"></script>
+</body>
+</html>

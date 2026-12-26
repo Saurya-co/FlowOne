@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:" />
+<title>FlowOne</title>
+<link rel="stylesheet" href="shell.css" />
+<link rel="stylesheet" href="still.css" />
+</head>
+<body class="still">
+  <div class="still-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="stillSky" class="still-sky" data-stage="0" aria-hidden="true">
+    <svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+
+  <main class="still-body">
+    <div class="still-in">
+      <span class="micro"><i class="mint"></i>FlowOne &middot; Still</span>
+      <span id="clock" class="still-clock" aria-hidden="true">00:00</span>
+      <div id="pill" class="still-pill" hidden>
+        <span class="still-pill-ring" aria-hidden="true"><i id="ring"></i></span>
+        <span class="still-pill-text">
+          <span class="still-pill-label">Focus session</span>
+          <span id="remain" class="still-pill-time">00:00</span>
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <div id="stillDay" class="still-day" hidden></div>
+  <div class="still-hint">Move to wake</div>
+  <script src="sky.js"></script>
+  <script src="still.js"></script>
+</body>
+</html>

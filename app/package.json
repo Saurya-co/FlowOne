@@ -1,0 +1,78 @@
+{
+  "name": "flowone",
+  "private": true,
+  "version": "3.1.6",
+  "description": "FlowOne: study portals in a distraction-free window",
+  "author": "FlowOne",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "bun focus.check.js && bun journey.check.js && bun guard.check.js && bun policy.check.js && bun enhancer.check.js && bun keys.check.js && bun screensaver.check.js && bun view.check.js && bun wiring.check.js",
+    "check:calc": "electron calc.check.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.pwfocus.desktop",
+    "productName": "FlowOne",
+    "asar": false,
+    "directories": {
+      "output": "../dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "policy.js",
+      "statefile.js",
+      "view.js",
+      "guard.js",
+      "focus.js",
+      "journey.js",
+      "screensaver.js",
+      "keys.js",
+      "enhancer.js",
+      "preload.js",
+      "enhancer-preload.js",
+      "enhancer-window-preload.js",
+      "shell.html",
+      "header.html",
+      "header.js",
+      "shell.css",
+      "shell.js",
+      "sky.js",
+      "pip.html",
+      "pip.js",
+      "still.html",
+      "still.js",
+      "still.css",
+      "hide-banners.css",
+      "fonts/**",
+      "enhancer/**",
+      "package.json"
+    ],
+    "electronDist": "../spike/node_modules/electron/dist",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "FlowOne-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FlowOne"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "^26.0.12"
+  }
+}

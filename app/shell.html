@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:;" />
+<title>FlowOne</title>
+<link rel="stylesheet" href="shell.css" />
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <span id="live" class="sr-only" role="status" aria-live="polite"></span>
+
+  <!-- Buffering: shows while the study site loads -->
+  <main id="loading" class="screen load" hidden aria-hidden="true">
+    <div class="load-stage">
+      <span class="load-halo"></span>
+      <svg class="load-ring r1" viewBox="0 0 64 64">
+        <circle class="track" cx="32" cy="32" r="29" pathLength="100" />
+        <circle class="arc" cx="32" cy="32" r="29" pathLength="100" />
+      </svg>
+      <svg class="load-ring r2" viewBox="0 0 64 64">
+        <circle class="track" cx="32" cy="32" r="20" pathLength="100" />
+        <circle class="arc" cx="32" cy="32" r="20" pathLength="100" />
+      </svg>
+      <span class="load-dot"></span>
+    </div>
+    <p class="load-label">Opening your lesson</p>
+  </main>
+
+  <!-- Portal picker: first launch, and after resetting the study portal in Settings -->
+  <main id="pick" class="screen" hidden>
+    <section class="bezel pick-card">
+      <div class="core main-core">
+        <div>
+          <span class="micro"><i class="mint"></i>First step</span>
+          <h1 class="display">Pick your<br />portal.</h1>
+          <p class="sub">This window will always open this study portal. You can change it later in Settings.</p>
+        </div>
+        <div id="portalList" class="portal-list" role="group" aria-label="Study portals"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blocked page: shows when a link tries to leave pw.live -->
+  <main id="blocked" class="screen" hidden>
+    <div class="bento">
+      <section class="bezel c-main">
+        <div class="core main-core">
+          <div>
+            <span class="micro"><i class="warm"></i>Paused &middot; not on your study list</span>
+            <h1 class="display">Not<br />now.</h1>
+            <p class="sub"><b id="ovHost">This site</b> is not part of this study window. Your lesson is still right where you left it.</p>
+          </div>
+          <div class="actions">
+            <button id="ovBack" class="btn-primary">
+              <span>Back to study</span>
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </button>
+            <span class="hint">or press Esc</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bezel c-a">
+        <div class="core stat-core">
+          <span class="eyebrow">Distractions stopped today</span>
+          <span id="ovCount" class="num">0</span>
+          <span class="note">nothing left this window</span>
+        </div>
+      </section>
+
+      <section class="bezel c-b">
+        <div class="core time-core">
+          <span class="eyebrow">Focus session</span>
+          <span id="ovClock" class="num small">25:00</span>
+          <div class="bar" aria-hidden="true"><i id="ovBar"></i></div>
+          <span id="ovNote" class="note">25 min &middot; not started</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Session complete: shows when the focus timer reaches zero -->
+  <main id="done" class="screen" hidden>
+    <section class="bezel done-card">
+      <div class="core main-core">
+        <div class="star-stage" aria-hidden="true">
+          <span class="star-glow"></span>
+          <span class="star-ring"></span>
+          <span class="spark s1"></span>
+          <span class="spark s2"></span>
+          <span class="spark s3"></span>
+          <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 3.2c.55 4.6 3.1 7.15 7.7 7.7-4.6.55-7.15 3.1-7.7 7.7-.55-4.6-3.1-7.15-7.7-7.7 4.6-.55 7.15-3.1 7.7-7.7z"/></svg>
+        </div>
+        <div class="done-copy">
+          <span class="micro"><i class="mint"></i>Focus session complete</span>
+          <p class="sub"><b id="doneMin">25 min</b> of calm focus. <b id="doneStop">0</b> distractions stayed out.</p>
+          <p id="doneDay" class="done-day" hidden></p>
+          <p id="doneMemory" class="done-memory" hidden></p>
+        </div>
+        <div class="actions">
+          <button id="doneAgain" class="btn-primary">
+            <span>Start again</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </button>
+          <span class="hint">or press Esc</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Journey: the sky of finished sessions -->
+  <main id="journey" class="screen" hidden>
+    <section class="bezel sky-card">
+      <div class="core sky-core">
+        <div class="sky-head">
+          <div>
+            <span class="micro"><i class="mint"></i>Your sky</span>
+            <h2>Every session is a star.</h2>
+          </div>
+          <div class="sky-meta">
+            <span id="skyDay" class="sky-day" hidden></span>
+            <span id="skyCount" class="sky-count"></span>
+          </div>
+          <button id="skyClose" class="icon-btn" aria-label="Close your sky">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div id="skyWrap" class="sky-wrap" data-stage="0">
+          <svg id="sky" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        </div>
+        <p id="skyEmpty" class="fine sky-empty" hidden>Finish a focus session to add your first star.</p>
+        <div id="memories" class="memories" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Error page: shows when pw.live fails to load -->
+  <main id="err" class="screen" hidden>
+    <section class="bezel err-card">
+      <div class="core main-core">
+        <div>
+          <span class="micro"><i class="warm"></i>Connection lost</span>
+          <h1 class="display">Can't<br />reach it.</h1>
+          <p class="sub"><b id="errDesc">No internet connection.</b> <span id="errHint">Check your connection, then try again.</span></p>
+          <p id="errCode" class="fine err-code" hidden></p>
+        </div>
+        <div class="actions">
+          <button id="errRetry" class="btn-primary">
+            <span>Try again</span>
+            <span class="btn-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blurred snapshot of the lesson behind the settings drawer -->
+  <div id="snap" class="snap" aria-hidden="true"></div>
+
+  <!-- Settings drawer -->
+  <div id="scrim" class="scrim"></div>
+  <aside id="drawer" class="drawer" aria-label="Settings">
+    <div class="bezel">
+      <div class="core drawer-core">
+        <div class="drawer-head">
+          <div>
+            <span class="eyebrow">Settings</span>
+            <h2>Keep it quiet.</h2>
+          </div>
+          <button id="drawerClose" class="icon-btn" aria-label="Close settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Today</span>
+          <div class="today">
+            <div class="today-cell">
+              <button id="todayReveal" class="today-num today-reveal" aria-label="Reveal today's focus time">Reveal</button>
+              <span id="todayFocus" class="today-num" hidden>0m</span>
+              <span class="today-label">Focused</span>
+            </div>
+            <div class="today-cell">
+              <span id="todayStopped" class="today-num">0</span>
+              <span class="today-label">Distractions stopped</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Journey</span>
+          <button id="dayToggle" class="switch-row" role="switch" aria-checked="false">
+            <span class="switch-text">
+              <span class="switch-label">Show day count</span>
+              <span class="switch-sub">Shows "Day N of your journey" after a session and in your sky</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="chips">
+            <button id="openSky" class="chip">Open your sky</button>
+            <button id="exportStars" class="chip">Export stars</button>
+            <button id="importStars" class="chip">Import stars</button>
+          </div>
+          <p id="starTransferNote" class="fine">Move your stars to a new device: export on the old device, then import on the new one.</p>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Session length</span>
+          <div class="chips" role="group" aria-label="Session length">
+            <button class="chip" data-min="25" aria-pressed="true">25 min</button>
+            <button class="chip" data-min="50" aria-pressed="false">50 min</button>
+            <button class="chip" data-min="90" aria-pressed="false">90 min</button>
+          </div>
+          <div class="chips">
+            <button id="resetTimer" class="chip">Reset timer</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Session end</span>
+          <button id="soundToggle" class="switch-row" role="switch" aria-checked="true">
+            <span class="switch-text">
+              <span class="switch-label">End sound</span>
+              <span class="switch-sub">Plays a soft chime when a focus session ends. A system notification shows if this window is not in front.</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Screensaver</span>
+          <p id="stillNote" class="fine">Shows a black screen with a big clock when you are away for 5 min.</p>
+          <div class="chips" role="group" aria-label="Screensaver time">
+            <button class="chip still-chip" data-still="0" aria-pressed="false">Off</button>
+            <button class="chip still-chip" data-still="1" aria-pressed="false">1 min</button>
+            <button class="chip still-chip" data-still="3" aria-pressed="false">3 min</button>
+            <button class="chip still-chip" data-still="5" aria-pressed="true">5 min</button>
+            <button class="chip still-chip" data-still="10" aria-pressed="false">10 min</button>
+            <button class="chip still-chip" data-still="15" aria-pressed="false">15 min</button>
+            <button class="chip still-chip" data-still="30" aria-pressed="false">30 min</button>
+          </div>
+          <label class="still-custom">
+            <span class="fine">Custom (min)</span>
+            <input id="stillCustom" class="num-input" type="number" min="0.5" max="60" step="0.5" inputmode="decimal" />
+          </label>
+          <p class="fine">Shows on this window's display only. Move the mouse or press a key to wake.</p>
+          <button id="stillFocusToggle" class="switch-row" role="switch" aria-checked="false">
+            <span class="switch-text">
+              <span class="switch-label">Show focus session on screensaver</span>
+              <span class="switch-sub">Shows the running session clock under the big time while the screensaver is open</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Window</span>
+          <button id="autoHideToggle" class="switch-row" role="switch" aria-checked="true">
+            <span class="switch-text">
+              <span class="switch-label">Hide header until needed</span>
+              <span class="switch-sub">The lesson fills the window. Move the mouse to the top edge to show the header.</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Keyboard shortcuts</span>
+          <div class="keys" aria-label="Keyboard shortcuts">
+            <div class="key-row"><span>Show or hide the header always</span><span class="keys-combo"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></span></div>
+            <div class="key-row"><span>Take a break (Still screen)</span><span class="keys-combo"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>B</kbd></span></div>
+            <div class="key-row"><span>Full screen</span><span class="keys-combo"><kbd>F11</kbd></span></div>
+            <div class="key-row"><span>Close a card or the drawer</span><span class="keys-combo"><kbd>Esc</kbd></span></div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Study page</span>
+          <button id="bannersToggle" class="switch-row" role="switch" aria-checked="true">
+            <span class="switch-text">
+              <span class="switch-label">Hide promo banners</span>
+              <span class="switch-sub">Hides app-download badges and promo strips on pw.live</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Lecture enhancer</span>
+          <button id="enhToggle" class="switch-row" role="switch" aria-checked="false">
+            <span class="switch-text">
+              <span class="switch-label">Enhancer for Physics Wallah</span>
+              <span class="switch-sub">Speed, skip silence, focus tools and study planner on lecture pages</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="chips">
+            <button id="enhOpen" class="chip">Enhancer settings</button>
+          </div>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Study portal</span>
+          <p class="fine">This window opens <b id="portalName">Physics Wallah</b> on every launch.</p>
+          <div class="chips">
+            <button id="resetPortal" class="chip danger">Change study portal</button>
+          </div>
+          <p class="fine">Resets the portal choice and shows the picker again.</p>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Account</span>
+          <div class="chips">
+            <button id="clearLogin" class="chip danger">Clear login data</button>
+          </div>
+          <p class="fine">Removes the saved login from this computer and reloads the window.</p>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Advanced</span>
+          <div class="chips">
+            <button id="resetData" class="chip danger">Reset study data</button>
+          </div>
+          <p class="fine">Clears today's focus stats, the timer, enhancer data (planner, tasks, settings), and your sky: all stars, memories and notes.</p>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Diagnostics</span>
+          <div class="chips">
+            <button id="openData" class="chip">Open data folder</button>
+            <button id="openLog" class="chip">Show blocked log</button>
+          </div>
+          <button id="debugToggle" class="switch-row" role="switch" aria-checked="false">
+            <span class="switch-text">
+              <span class="switch-label">Debug logging</span>
+              <span class="switch-sub">Writes every request and navigation to log files. Use when a lecture fails or a site slips through.</span>
+            </span>
+            <span class="switch" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="sec">
+          <span class="sec-title">Blocked sites <em id="siteCount"></em></span>
+          <div id="siteList" class="site-list" aria-label="Blocked sites"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="sky.js"></script>
+  <script src="shell.js"></script>
+</body>
+</html>

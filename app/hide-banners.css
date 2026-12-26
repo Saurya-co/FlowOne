@@ -1,0 +1,20 @@
+/* FlowOne: hides pw.live app-download and promo banners.
+   Injected into the site view when "Hide promo banners" is on in Settings.
+   Keep this list short and easy to edit. Checked on pw.live study pages, Dec 2026. */
+
+/* Header "Download App" (Google Play) badge on study pages */
+img[alt="Download App"],
+
+/* App-store links and the badges inside them, wherever they appear */
+a[href*="play.google.com"],
+a[href*="apps.apple.com"],
+a[href*="onelink.me"],
+
+/* App-download and promo strips on the public pages */
+[class*="appDownload"],
+[class*="app-download"],
+[class*="downloadApp"],
+[class*="promoBanner"],
+[class*="promo-banner"] {
+  display: none !important;
+}

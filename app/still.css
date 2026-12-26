@@ -1,0 +1,82 @@
+/* FlowOne screensaver "Still": black screen, one slow glow, big clock.
+   Used by still.html, after shell.css tokens. */
+
+body.still { background: #050505; }
+body.still.dim { opacity: 0.6; transition: opacity 3s var(--ease); }
+body.still.dim .still-glow { animation: none; }
+
+.still-glow {
+  position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 38% at 50% 50%, rgba(124, 92, 255, 0.30), transparent 70%),
+    radial-gradient(26% 26% at 58% 56%, rgba(94, 230, 176, 0.14), transparent 70%);
+  animation: still-drift 26s var(--ease) infinite alternate;
+  will-change: transform;
+}
+@keyframes still-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+@keyframes still-in {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+
+.still-sky {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.5;
+}
+.still-sky svg { width: 100%; height: 100%; display: block; stroke: none; }
+.still-sky circle { fill: var(--star, #fff); }
+
+.still-day {
+  position: fixed; left: 0; right: 0; bottom: 64px; z-index: 10; text-align: center;
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4); pointer-events: none;
+}
+.enter .still-day { animation: still-hint-in 2.2s var(--ease) both; }
+
+.still-body {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center; padding: 40px;
+}
+.still-in {
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+}
+.enter .still-in { animation: still-in 1.8s var(--ease) both; }
+.still-clock {
+  font-size: clamp(104px, 20vw, 300px); font-weight: 300; line-height: 0.9;
+  letter-spacing: -0.055em; color: #f4f4f2; font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 90px rgba(124, 92, 255, 0.18);
+}
+
+/* Focus pill: double-bezel shell + inner core with a hairline ring */
+.still-pill {
+  display: flex; align-items: center; gap: 16px;
+  padding: 6px 26px 6px 6px; border-radius: 999px;
+  background: rgba(22, 22, 26, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.enter .still-pill { animation: still-in 1.2s var(--ease) 0.25s both; }
+.still-pill-ring {
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(#5ee6b0 calc(var(--p, 1) * 360deg), rgba(255, 255, 255, 0.08) 0);
+}
+.still-pill-ring::before {
+  content: ''; grid-area: 1 / 1; width: 40px; height: 40px; border-radius: 50%;
+  background: #0b0b0e; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.still-pill-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.still-pill-label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #9cf0cb; }
+.still-pill-time { font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: #d9ffef; }
+
+.still-hint {
+  position: fixed; left: 0; right: 0; bottom: 34px; z-index: 10; text-align: center;
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.26); pointer-events: none;
+}
+.enter .still-hint { animation: still-hint-in 2.2s var(--ease) both; }
+@keyframes still-hint-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .still-glow { animation: none; }
+}
